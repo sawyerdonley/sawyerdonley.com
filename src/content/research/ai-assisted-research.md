@@ -22,12 +22,12 @@ Most of my work now involves AI tools. They speed up coding, data handling and d
 
 The work looks at six parts of that process:
 
-- **Evaluation of research methods**: which checks catch errors and which only appear to.
-- **Evidence acquisition**: how sources and data are found, and what gets missed.
-- **Candidate selection**: how hypotheses or results are chosen for follow-up, and the biases that selection introduces.
-- **Benchmark design**: building tests whose results mean what they appear to mean.
-- **Computational verification**: what can be confirmed by re-running and re-deriving results, and what cannot.
-- **Limits of AI-assisted discovery**: where these methods fail, documented rather than assumed away.
+- Evaluation of research methods: which checks catch errors and which only appear to.
+- Evidence acquisition: how sources and data are found, and what gets missed.
+- Candidate selection: how hypotheses or results are chosen for follow-up, and the biases that selection introduces.
+- Benchmark design: building tests whose results mean what they appear to mean.
+- Computational verification: what can be confirmed by re-running and re-deriving results, and what cannot.
+- Limits of AI-assisted discovery: where these methods fail, documented rather than assumed away.
 
 ## Related practice
 

@@ -21,6 +21,8 @@ figures:
   - value: "4,579"
     label: U.S. banks
 aiDisclosure: The analysis is carried out in Stata within an AI-assisted research workflow. Results are checked against the underlying data and revised when those checks do not support them.
+recognition: Selected for inclusion in AI Research in Economics and Business, Volume I
+methodsLine: FFIEC Call Reports · panel fixed effects · bank-clustered standard errors · Stata
 featured: true
 order: 1
 ---
@@ -33,16 +35,15 @@ This project asks how a bank's use of reciprocal deposits relates to its funding
 
 ## Data
 
-The panel is built from the Call Reports that U.S. banks file each quarter with the Federal Financial Institutions Examination Council. It contains **132,239 bank-quarter observations** covering **4,579 banks**.
+The panel is built from the Call Reports that U.S. banks file each quarter with the Federal Financial Institutions Examination Council. It contains 132,239 bank-quarter observations covering 4,579 banks.
 
 Call Report fields are defined for supervisory purposes rather than for research. Much of the work has been checking what a reported line item actually measures before using it as a variable.
 
 ## Approach
 
-- **Panel fixed-effects regressions** relating deposit composition to funding costs.
-- **Bank-clustered standard errors**, because a bank's observations are not independent from one quarter to the next.
-- **Sensitivity analysis**, re-estimating under alternative specifications and measurement choices to see whether a result survives them.
-- **Measurement audits** of reporting definitions and the assumptions behind each constructed variable.
+The main specification is a panel fixed-effects regression relating deposit composition to funding costs. Standard errors are clustered by bank, because a bank's observations are not independent from one quarter to the next.
+
+Each estimate is then re-run under alternative specifications and measurement choices to see whether it survives them. Alongside that, I audit the reporting definitions and the assumptions behind each constructed variable.
 
 ## Where it stands
 

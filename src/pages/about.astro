@@ -9,12 +9,7 @@ import { site } from '../data/site';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="label">Background and approach</p>
       <h1>About</h1>
-      <p class="intro">
-        I’m a student at the University of Dayton, majoring in business economics and finance, and expected to graduate in
-        May 2028. I’m based in Dayton, Ohio.
-      </p>
     </header>
 
     <div class="about-grid">
@@ -29,30 +24,21 @@ import { site } from '../data/site';
         <p>
           I also build software, mostly browser-based prototypes made for competitions.{' '}
           <a href="/projects/foleyroom/">FoleyRoom</a> helps filmmakers spot and record sound effects, and{' '}
-          <a href="/projects/chroma/">CHROMA</a> turns paintings into music. Both are written up as case studies, including
-          their limitations.
+          <a href="/projects/chroma/">CHROMA</a> turns paintings into music. Both are written up as case studies.
         </p>
 
-        <h2>How I try to work</h2>
-        <ul class="principles">
-          <li>
-            <strong>Report what the evidence supports.</strong> A result is only as good as the checks behind it, so the
-            checks belong in the write-up.
-          </li>
-          <li>
-            <strong>Document the limits.</strong> Where a result stops applying is part of the result.
-          </li>
-          <li>
-            <strong>Revise when the data disagree.</strong> Preliminary conclusions in my research have been revised when
-            later checks did not support them, and the project pages say so.
-          </li>
-        </ul>
+        <h2>How I work</h2>
+        <p>
+          I try to report only what the checks support and to write down the limits. In the deposits project,
+          preliminary conclusions were revised when later checks did not support them, and the project page says so.
+          The FoleyRoom write-up reports its misses along with its hits.
+        </p>
 
         <h2>Interests</h2>
         <p>
-          Economics and finance, econometrics, artificial intelligence, information theory, computational research,
-          entrepreneurship and software development. Outside those: philosophy, political economy and chess. I’m vice
-          president of the University of Dayton Chess Club.
+          Quantitative research, computational systems, entrepreneurship and creative technology. Within economics, mostly
+          econometrics and banking. Outside those: philosophy, political economy and chess. I’m vice president of the
+          University of Dayton Chess Club.
         </p>
         <p>
           In 2026 I was part of the University of Dayton team in the College Fed Challenge, working on macroeconomic
@@ -82,6 +68,10 @@ import { site } from '../data/site';
             <dt class="label">Résumé</dt>
             <dd><a href="/resume/">Read online</a> · <a href={site.resumePdf}>PDF</a></dd>
           </div>
+          <div>
+            <dt class="label">Profiles</dt>
+            <dd><a href={site.github} rel="me">GitHub</a>{site.orcid && <> · <a href={site.orcid} rel="me">ORCID</a></>}</dd>
+          </div>
         </dl>
       </aside>
     </div>
@@ -100,19 +90,6 @@ import { site } from '../data/site';
     margin-top: 0;
   }
 
-  .principles {
-    list-style: none;
-    padding: 0;
-  }
-
-  .principles li {
-    padding-left: 1.1rem;
-    border-left: 1px solid var(--rule-strong);
-  }
-
-  .principles li + li {
-    margin-top: 1rem;
-  }
 
   .aside dl {
     margin: 0;

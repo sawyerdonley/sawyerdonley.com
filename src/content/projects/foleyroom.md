@@ -2,11 +2,12 @@
 title: FoleyRoom
 summary: A browser-based Foley workstation for independent filmmakers and students. AI suggests where sounds belong; the creator records, places and exports the soundtrack.
 status: prototype
-statusNote: Entry in the IBM AI Builders Challenge, December 2026. The public replay runs on saved cues and the original recorded audio, without live AI inference.
+statusNote: Entered in the Wildcard track of the AI Builders Challenge – North America, sponsored by IBM SkillsBuild, December 2026. The public replay runs on saved cues and the original recorded audio, without live AI inference.
 period: December 2026
 date: 2026-12-01
 role: Design, development and evaluation
-context: IBM AI Builders Challenge
+context: AI Builders Challenge – North America (IBM SkillsBuild), Wildcard track
+recognition: "Competition entry: Wildcard track, AI Builders Challenge – North America (sponsored by IBM SkillsBuild)"
 methods:
   - Pilot benchmark on annotated clips
   - Automated tests
@@ -40,6 +41,7 @@ image: ../../assets/images/foleyroom-replay.png
 imageAlt: The FoleyRoom replay with the sample loaded. A video frame of a mug and a sheet of paper on a table, a selected cue titled “Crumple paper on wood table” with recording instructions, and a timeline holding three recorded cues.
 imageCaption: The public replay with the submission sample loaded. The mug cue was placed manually after the model missed it.
 aiDisclosure: IBM Bob was the primary development assistant, and Gemini supplies the cue suggestions at runtime. The repository documents the development tool activity and explains which source snapshot best matches the submitted version.
+figuresInList: false
 featured: true
 order: 2
 ---
@@ -52,9 +54,9 @@ FoleyRoom uses AI for that spotting step and leaves the creative work to the per
 
 ## What I built
 
-- **Suggestions from frames.** The browser samples time-stamped frames from the clip. Gemini receives them with a list of available materials and proposes cues: the action that makes a sound, the frames that show it, an approximate time and a practical way to record it.
-- **Human review.** The creator accepts, edits, deletes or adds cues, then records each sound or imports audio. Every sound in the final mix is recorded by the creator; the AI supplies no audio.
-- **Mixing and export.** The browser positions the takes with the Web Audio API, previews the mix against the video, and exports a WAV file and a JSON cue sheet.
+The browser samples time-stamped frames from the clip. Gemini receives them with a list of available materials and proposes cues: the action that makes a sound, the frames that show it, an approximate time and a practical way to record it.
+
+Every sound in the final mix is recorded by the creator; the AI supplies no audio. The browser previews the mix against the video and exports a WAV file and a JSON cue sheet.
 
 The pipeline in order:
 
@@ -85,12 +87,12 @@ I retested the archived pipeline on 12 December 2026.
 
 ## Limitations
 
-- **Detection.** The pilot is too small to estimate accuracy, and on the main clip the model missed or mistimed most required events.
-- **Trim control.** In the archived version, trimming a take shifts its placement instead of cutting the audio. This defect is documented and pinned by a test.
-- **Scope.** Analysis covers up to 30 seconds of video, cue times are approximate, projects live in memory and the export is mono.
-- **Deployment.** The archived server has broad CORS and no rate or spending limit, so it should not be exposed with a paid API key. That is why the public version is a static replay.
+- The pilot is too small to estimate accuracy, and on the main clip the model missed or mistimed most required events.
+- In the archived version, trimming a take shifts its placement instead of cutting the audio. This defect is documented and pinned by a test.
+- Analysis covers up to 30 seconds of video, cue times are approximate, projects live in memory and the export is mono.
+- The archived server has broad CORS and no rate or spending limit, so it should not be exposed with a paid API key. That is why the public version is a static replay.
 
-## What the evidence changed
+## Changes after testing
 
 - An experiment sending 24 frames instead of 8 did not improve the pilot. It matched none of the required events on the spoon clip within ±1 s, so the original detector stayed in place.
 - I published a static replay so reviewers can use the editor and mixer without an account, an API key or live inference costs.

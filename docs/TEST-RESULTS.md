@@ -6,16 +6,14 @@ Run on 20 December 2026 against the production build (`npm run build`), served l
 
 Performance, Accessibility, Best Practices and SEO. Mobile runs use Lighthouse's default throttled mobile emulation; desktop runs use `--preset=desktop`.
 
-| Page | Device | Perf. | A11y | Best pr. | SEO | LCP | CLS | TBT | Page weight |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | 265 KB |
-| `/projects/foleyroom/` | Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms | 225 KB |
-| `/research/reciprocal-deposits/` | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 174 KB |
-| `/resume/` | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 251 KB |
-| `/` | Mobile | 100 | 100 | 100 | 100 | 1.1 s | 0 | 0 ms | 262 KB |
-| `/projects/foleyroom/` | Mobile | 100 | 100 | 100 | 100 | 1.7 s | 0 | 50 ms | 215 KB |
-| `/research/reciprocal-deposits/` | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms | 174 KB |
-| `/resume/` | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms | 251 KB |
+| Page | Device | Perf. | A11y | Best pr. | SEO | LCP | CLS | Page weight |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 260 KB |
+| `/projects/foleyroom/` | Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 210 KB |
+| `/research/reciprocal-deposits/` | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 173 KB |
+| `/` | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0.001 | 257 KB |
+| `/projects/foleyroom/` | Mobile | 100 | 100 | 100 | 100 | 1.7 s | 0 | 200 KB |
+| `/research/reciprocal-deposits/` | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 173 KB |
 
 The only remaining Lighthouse suggestion is cache lifetime. That reflects the local test server; GitHub Pages sets its own cache headers, which a static host cannot change. The site ships **no client-side JavaScript**.
 
@@ -33,7 +31,7 @@ The only remaining Lighthouse suggestion is cache lifetime. That reflects the lo
 
 The same script walks the homepage with the Tab key.
 
-- 24 tab stops, in reading order: skip link, wordmark, navigation, then content.
+- 23 tab stops, in reading order: skip link, wordmark, navigation, then content.
 - Every stop shows a visible focus indicator: a 2 px green outline, or an outline around the whole row for list items.
 - The skip link moves focus to the main content.
 
@@ -55,8 +53,8 @@ The same script walks the homepage with the Tab key.
 
 `npm run check:links`
 
-- **56 internal targets:** all present, including image `srcset` entries, the PDF, favicons and the canonical and Open Graph URLs.
-- **6 external links:** all returned HTTP 200 (GitHub profile, FoleyRoom repository, replay, technical brief, submission video, CHROMA demo).
+- **57 internal targets:** all present, including image `srcset` entries, the PDF, favicons and the canonical and Open Graph URLs.
+- **7 external links:** all returned HTTP 200 (GitHub profile, ORCID record, FoleyRoom repository, replay, technical brief, submission video, CHROMA demo). orcid.org refuses automated page requests, so the checker verifies the iD through ORCID's public API.
 - The deploy workflow re-runs the internal check on every push.
 
 ## Responsive rendering

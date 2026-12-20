@@ -47,6 +47,9 @@ title: Project name
 summary: One sentence. Used in lists, in search results and as the page description.
 status: ongoing          # ongoing | completed | published | prototype | archived
 statusNote: Optional sentence shown beside the status, e.g. publication details.
+recognition: Optional short line for lists, e.g. a selection or competition entry. Use the exact, verified name.
+methodsLine: Optional one line of data and methods shown under the entry in lists.
+figuresInList: true      # set false to show the figures only on the entry page
 period: October 2026 – present
 date: 2026-10-01         # used only for ordering
 role: Independent researcher
@@ -63,7 +66,7 @@ links:
 image: ../../assets/images/screenshot.png   # optional
 imageAlt: Describe what the image shows for screen-reader users.
 imageCaption: Optional caption.
-aiDisclosure: How AI tools were used. Shown in a box at the end of the page.
+aiDisclosure: How AI tools were used. Shown in a short note at the end of the page.
 featured: true           # show on the homepage
 order: 1                 # lower numbers first
 draft: false             # true = visible in `npm run dev` only
@@ -81,8 +84,8 @@ Suggested sections: **The problem**, **My contribution**, **Method**, **Implemen
 | --- | --- |
 | `ongoing` | Work in progress. Do not state results as findings. |
 | `completed` | Finished but not formally published. |
-| `published` | Appeared in a journal, volume or proceedings. Put the citation in `statusNote`. |
-| `prototype` | Working software built to test an idea. |
+| `published` | Appeared in a journal, volume or proceedings, and you have the citation. Put it in `statusNote`. Being selected for a volume is not yet published. |
+| `prototype` | Working software built to test an idea. Shown on the site as "Experimental prototype". |
 | `archived` | No longer maintained. |
 
 ### Drafts

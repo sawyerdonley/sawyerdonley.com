@@ -81,7 +81,7 @@ Notes on these records:
 - **AAAA records** add IPv6 support. They are optional but recommended.
 - **The CNAME value** must be `sawyerdonley.github.io`, with no repository name. Namecheap accepts it with or without the trailing dot.
 - **Wildcard records** such as `*`: do not add them. They allow subdomain takeover.
-- **Email:** if you later want an address such as `contact@sawyerdonley.com`, Namecheap's free **Redirect Email** can forward it to your inbox. It uses MX records, which do not conflict with the records above.
+- **Email:** to use `contact@sawyerdonley.com`, follow [EMAIL.md](EMAIL.md). Forwarding uses MX and SPF records, which do not conflict with the records above. Do not show the address on the site until it has been tested.
 
 Values verified against GitHub's documentation, *Managing a custom domain for your GitHub Pages site*, in December 2026.
 

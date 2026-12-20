@@ -60,7 +60,7 @@ export const research: ResumeItem[] = [
 export const projects: ResumeItem[] = [
   {
     title: 'FoleyRoom',
-    org: 'IBM AI Builders Challenge',
+    org: 'AI Builders Challenge (IBM SkillsBuild), Wildcard track',
     dates: 'Dec 2026',
     href: '/projects/foleyroom/',
     bullets: [
@@ -70,7 +70,7 @@ export const projects: ResumeItem[] = [
   },
   {
     title: 'CHROMA',
-    org: 'Figma AI Skills Studio Challenge',
+    org: 'Handshake AI Skills Studio × Figma challenge',
     dates: 'Dec 2026',
     href: '/projects/chroma/',
     bullets: [

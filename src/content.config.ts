@@ -22,6 +22,12 @@ const work = ({ image }: { image: () => z.ZodType }) =>
     status: z.enum(STATUSES),
     /** Optional qualifier shown beside the status, e.g. publication details. */
     statusNote: z.string().optional(),
+    /** Short line shown in lists: a selection, competition entry or publication. */
+    recognition: z.string().optional(),
+    /** One line of data and methods shown under the entry in lists. */
+    methodsLine: z.string().optional(),
+    /** Show the key figures in lists as well as on the entry page. */
+    figuresInList: z.boolean().default(true),
     period: z.string(),
     /** Used for ordering only. */
     date: z.coerce.date(),

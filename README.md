@@ -44,6 +44,7 @@ Requires Node 22.23.4 or newer.
 
 - [docs/CONTENT.md](docs/CONTENT.md): how to add or change content
 - [docs/DEPLOY.md](docs/DEPLOY.md): hosting, GitHub setup and exact Namecheap DNS records
+- [docs/EMAIL.md](docs/EMAIL.md): setting up and testing contact@sawyerdonley.com forwarding
 - [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md): accessibility, performance, HTML and link results
 - [docs/DESIGN.md](docs/DESIGN.md): design references, principles and the visual system
 

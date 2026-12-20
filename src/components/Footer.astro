@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
       <li><a href={site.resumePdf}>Résumé (PDF)</a></li>
     </ul>
     <p class="colophon">
-      © {year} {site.name}. Set in Newsreader and IBM Plex Mono.
+      © {year} {site.name}
     </p>
   </div>
 </footer>
@@ -75,9 +75,7 @@ const year = new Date().getFullYear();
 
   .colophon {
     grid-column: 1 / -1;
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.02em;
+    font-size: var(--text-sm);
   }
 
   @media (max-width: 40rem) {

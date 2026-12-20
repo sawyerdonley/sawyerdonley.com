@@ -56,7 +56,10 @@ if (!offline) {
   for (const [url] of external) {
     let status;
     try {
-      const res = await fetch(url, { method: 'GET', redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (link check)' }, signal: AbortSignal.timeout(20000) });
+      // orcid.org blocks automated page requests (403); check the iD through its public API instead.
+      const orcid = url.match(/^https:\/\/orcid\.org\/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])$/);
+      const target = orcid ? `https://pub.orcid.org/v3.0/${orcid[1]}/person` : url;
+      const res = await fetch(target, { method: 'GET', redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (link check)', Accept: orcid ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(20000) });
       status = res.status;
     } catch (e) {
       status = e.name;

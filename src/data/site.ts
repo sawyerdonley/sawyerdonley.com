@@ -8,12 +8,12 @@ export const site = {
   url: 'https://sawyerdonley.com',
   location: 'Dayton, Ohio',
   description:
-    'Sawyer Donley studies business economics and finance at the University of Dayton and does independent empirical research on bank funding costs.',
+    'Sawyer Donley studies business economics and finance at the University of Dayton. Independent research on reciprocal deposits and bank funding costs, and software prototypes.',
 
   email: 'donleys3@udayton.edu',
   github: 'https://github.com/sawyerdonley',
   linkedin: '', // PLACEHOLDER: add your LinkedIn profile URL
-  orcid: '', // optional: https://orcid.org/0000-0000-0000-0000
+  orcid: 'https://orcid.org/0009-0006-1034-4773',
   arxiv: '', // optional: author page URL
 
   /** Served from /public. Replace the file to update the résumé. */

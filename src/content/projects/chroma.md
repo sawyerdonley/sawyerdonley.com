@@ -2,11 +2,12 @@
 title: CHROMA
 summary: An interactive prototype that reads a painting's visual properties and turns them into music, with artwork uploads, playback and MIDI export.
 status: prototype
-statusNote: Entry in the Figma AI Skills Studio Challenge, December 2026.
+statusNote: Entered in the Handshake AI Skills Studio × Figma challenge, December 2026.
 period: December 2026
 date: 2026-12-02
 role: Design and development
-context: Figma AI Skills Studio Challenge
+context: Handshake AI Skills Studio × Figma challenge
+recognition: "Competition entry: Handshake AI Skills Studio × Figma challenge"
 tools:
   - Figma Make
 links:

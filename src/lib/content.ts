@@ -24,7 +24,7 @@ export const statusLabel: Record<WorkEntry['data']['status'], string> = {
   ongoing: 'Ongoing',
   completed: 'Completed',
   published: 'Published',
-  prototype: 'Prototype',
+  prototype: 'Experimental prototype',
   archived: 'Archived',
 };
 
