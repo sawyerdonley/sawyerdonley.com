@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import WorkPage from '../../layouts/WorkPage.astro';
+import { getProjects } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getProjects();
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: entries[(i + 1) % entries.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<WorkPage entry={entry} next={next.id === entry.id ? undefined : next}>
+  <Content />
+</WorkPage>

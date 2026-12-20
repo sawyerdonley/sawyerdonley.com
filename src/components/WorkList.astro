@@ -1,0 +1,173 @@
+---
+import Status from './Status.astro';
+import { hrefFor, kindLabel, type WorkEntry } from '../lib/content';
+import { tidy } from '../lib/typography';
+
+interface Props {
+  entries: WorkEntry[];
+  /** Show "Research" / "Project" beside each item (for mixed lists). */
+  showKind?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { entries, showKind = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<ol class="work-list">
+  {
+    entries.map((entry, i) => (
+      <li class="item">
+        <span class="num figures" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <div class="body">
+          <Heading class="title">
+            <a href={hrefFor(entry)} set:html={tidy(entry.data.title)} />
+            {entry.data.draft && <span class="dev-flag">Draft — not published</span>}
+          </Heading>
+          <p class="summary" set:html={tidy(entry.data.summary)} />
+          {entry.data.figures.length > 0 && (
+            <p class="evidence figures">
+              {entry.data.figures.map((f) => (
+                <span>
+                  <strong>{f.value}</strong> <Fragment set:html={tidy(f.label)} />
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
+        <p class="meta">
+          {showKind && <span class="label">{kindLabel[entry.collection]}</span>}
+          <Status status={entry.data.status} />
+          <span class="label figures">{entry.data.period}</span>
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .work-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 46rem);
+    grid-template-areas: 'num body' 'meta body';
+    grid-template-rows: auto 1fr;
+    gap: 0 2rem;
+    padding-block: 1.6rem 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .item:first-child {
+    border-top: 0;
+    padding-top: 0.25rem;
+  }
+
+  .num {
+    grid-area: num;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+    padding-top: 0.55rem;
+  }
+
+  .body {
+    grid-area: body;
+  }
+
+  .title {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+    margin-bottom: 0.45rem;
+  }
+
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* The whole row is a click target; the title link carries the name. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .item:hover .title a {
+    color: var(--accent);
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .item:has(.title a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .dev-flag {
+    margin-left: 0.6rem;
+    vertical-align: middle;
+  }
+
+  .summary {
+    max-width: 40rem;
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .evidence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0.75rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  .evidence strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .meta {
+    grid-area: meta;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin: 0;
+    padding-top: 0.6rem;
+  }
+
+  @media (max-width: 52rem) {
+    .item {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      grid-template-areas: 'num meta' 'num body';
+      grid-template-rows: auto auto;
+      gap: 0 1rem;
+    }
+
+    .meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      padding-top: 0;
+      margin-bottom: 0.55rem;
+    }
+
+    .num {
+      padding-top: 0;
+    }
+  }
+</style>

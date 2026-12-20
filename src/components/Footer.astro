@@ -1,0 +1,88 @@
+---
+import { site, profileLinks } from '../data/site';
+
+const links = profileLinks();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <p class="name">{site.name}</p>
+      <p class="meta">{site.location}</p>
+    </div>
+    <ul class="links" aria-label="Contact and profiles">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} rel={l.href.startsWith('http') ? 'me' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href={site.resumePdf}>Résumé (PDF)</a></li>
+    </ul>
+    <p class="colophon">
+      © {year} {site.name}. Set in Newsreader and IBM Plex Mono.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-section);
+    border-top: 1px solid var(--rule);
+    padding-block: 2.25rem 2.75rem;
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.25rem 2rem;
+    align-items: start;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .name {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .meta,
+  .colophon {
+    color: var(--ink-3);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: 0.15rem;
+  }
+
+  .colophon {
+    grid-column: 1 / -1;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 40rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

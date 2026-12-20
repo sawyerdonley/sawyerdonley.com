@@ -1,0 +1,393 @@
+---
+import { Picture } from 'astro:assets';
+import Base from './Base.astro';
+import Status from '../components/Status.astro';
+import { hrefFor, type WorkEntry } from '../lib/content';
+import { site } from '../data/site';
+import { tidy } from '../lib/typography';
+
+interface Props {
+  entry: WorkEntry;
+  next?: WorkEntry;
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const section = entry.collection === 'research' ? { href: '/research/', label: 'Research' } : { href: '/projects/', label: 'Projects' };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': entry.collection === 'research' ? 'ScholarlyArticle' : 'CreativeWork',
+  name: d.title,
+  headline: d.title,
+  description: d.summary,
+  url: new URL(hrefFor(entry), Astro.site).href,
+  author: { '@type': 'Person', name: site.name, url: site.url },
+  ...(d.status === 'ongoing' ? { creativeWorkStatus: 'In progress' } : {}),
+};
+---
+
+<Base title={d.title} description={d.summary} type="article" noindex={d.draft} jsonLd={jsonLd}>
+  <article class="wrap entry">
+    <header class="entry-head">
+      <p class="crumbs label">
+        <a href={section.href}>{section.label}</a>
+        <span aria-hidden="true">/</span>
+        <Status status={d.status} />
+      </p>
+      {d.draft && <p><span class="dev-flag">Draft — visible in local development only</span></p>}
+      <h1 set:html={tidy(d.title)} />
+      <p class="dek" set:html={tidy(d.summary)} />
+      {d.statusNote && <p class="status-note"><span class="label">Status</span> <Fragment set:html={tidy(d.statusNote)} /></p>}
+      {
+        d.links.length > 0 && (
+          <ul class="link-row" aria-label="Links">
+            {d.links.map((l) => (
+              <li>
+                <a href={l.url}>{l.label} <span aria-hidden="true">↗</span></a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      d.image && (
+        <figure class="lead-figure">
+          <Picture
+            src={d.image}
+            alt={d.imageAlt ?? ''}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(min-width: 80rem) 76rem, 100vw"
+            formats={['avif', 'webp']}
+          />
+          {d.imageCaption && <figcaption>{d.imageCaption}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="entry-grid">
+      <aside class="facts" aria-label="Project facts">
+        <dl>
+          <div>
+            <dt class="label">Period</dt>
+            <dd class="figures">{d.period}</dd>
+          </div>
+          {d.role && (
+            <div>
+              <dt class="label">Role</dt>
+              <dd>{d.role}</dd>
+            </div>
+          )}
+          {d.context && (
+            <div>
+              <dt class="label">Context</dt>
+              <dd>{d.context}</dd>
+            </div>
+          )}
+          {d.data && (
+            <div>
+              <dt class="label">Data</dt>
+              <dd>{d.data}</dd>
+            </div>
+          )}
+          {d.methods.length > 0 && (
+            <div>
+              <dt class="label">Methods</dt>
+              <dd>
+                <ul>{d.methods.map((m) => <li>{m}</li>)}</ul>
+              </dd>
+            </div>
+          )}
+          {d.tools.length > 0 && (
+            <div>
+              <dt class="label">Tools</dt>
+              <dd>{d.tools.join(', ')}</dd>
+            </div>
+          )}
+        </dl>
+      </aside>
+
+      <div class="main">
+        {
+          d.figures.length > 0 && (
+            <dl class="figures-row figures">
+              {d.figures.map((f) => (
+                <div>
+                  <dt set:html={tidy(f.label)} />
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+        <div class="prose">
+          <slot />
+        </div>
+
+        {
+          d.aiDisclosure && (
+            <aside class="disclosure" aria-labelledby="ai-use">
+              <h2 id="ai-use" class="label">Use of AI tools</h2>
+              <p>{d.aiDisclosure}</p>
+            </aside>
+          )
+        }
+      </div>
+    </div>
+
+    <nav class="entry-nav" aria-label="More work">
+      <a class="more" href={section.href}><span aria-hidden="true">←</span> All {section.label.toLowerCase()}</a>
+      {
+        next && (
+          <a class="next" href={hrefFor(next)}>
+            <span class="label">Next</span>
+            <span class="next-title">{next.data.title}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .entry-head {
+    padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    max-width: 52rem;
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .crumbs a {
+    color: var(--ink-2);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    line-height: 1.08;
+    letter-spacing: -0.018em;
+  }
+
+  .dek {
+    margin: 1.1rem 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 44rem;
+  }
+
+  .status-note {
+    margin: 1.4rem 0 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent);
+    max-width: 44rem;
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+
+  .status-note .label {
+    margin-right: 0.5rem;
+  }
+
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.5rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .link-row a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  /* Key numbers: a quiet definition row at the top of the text column. */
+  .figures-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    max-width: var(--measure);
+    margin: 0 0 2.5rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .figures-row > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 0.85rem 1rem 0.9rem 0;
+  }
+
+  .figures-row > div + div {
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .figures-row dt {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--ink-3);
+    margin-top: 0.3rem;
+  }
+
+  .figures-row dd {
+    margin: 0;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .lead-figure {
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+  }
+
+  .lead-figure :global(img) {
+    width: 100%;
+    border: 1px solid var(--rule);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+
+  .entry-grid {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  }
+
+  .facts dl {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts dl > div {
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    margin-bottom: 0.25rem;
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .facts ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts li + li {
+    margin-top: 0.15rem;
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  .main :global(.prose > h2:first-child) {
+    margin-top: 0;
+  }
+
+  .disclosure {
+    max-width: var(--measure);
+    margin-top: 3rem;
+    padding: 1.25rem 1.4rem 1.35rem;
+    background: var(--paper-2);
+    border-left: 2px solid var(--accent);
+  }
+
+  .disclosure h2 {
+    margin-bottom: 0.5rem;
+    color: var(--ink-2);
+  }
+
+  .disclosure p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+
+  .entry-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: last baseline;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: var(--space-section);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+    text-align: right;
+    text-decoration: none;
+  }
+
+  .next-title {
+    font-size: var(--text-lg);
+    color: var(--ink);
+  }
+
+  .next:hover .next-title {
+    color: var(--accent);
+  }
+
+  @media (max-width: 52rem) {
+    .entry-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .facts dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1.5rem;
+    }
+
+
+  }
+
+  @media (max-width: 30rem) {
+    .facts dl {
+      grid-template-columns: 1fr;
+    }
+
+    .facts dl > div {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 0.6rem;
+    }
+
+    .facts dt {
+      margin: 0;
+      padding-top: 0.15rem;
+    }
+  }
+</style>

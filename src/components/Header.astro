@@ -1,0 +1,113 @@
+---
+import { getNotes } from '../lib/content';
+import { site } from '../data/site';
+
+const notes = await getNotes();
+
+const nav = [
+  { href: '/research/', label: 'Research' },
+  { href: '/projects/', label: 'Projects' },
+  ...(notes.length ? [{ href: '/notes/', label: 'Notes' }] : []),
+  { href: '/about/', label: 'About' },
+  { href: '/resume/', label: 'Résumé' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      {site.name}
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? (path === item.href ? 'page' : 'true') : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding-block: 1.35rem 1.25rem;
+  }
+
+  .wordmark {
+    font-size: 1.1875rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .wordmark:hover {
+    color: var(--accent);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    font-size: 1rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+  }
+
+  nav a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--rule-strong);
+  }
+
+  nav a[aria-current] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (max-width: 40rem) {
+    .bar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-block: 1.1rem 0.9rem;
+      gap: 0.4rem;
+    }
+
+    ul {
+      gap: 0.1rem 1.15rem;
+    }
+
+    nav a {
+      font-size: 0.9375rem;
+      padding-block: 0.4rem;
+    }
+  }
+</style>

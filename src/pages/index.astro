@@ -1,0 +1,393 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import headshot from '../assets/images/headshot.jpg';
+import { getProjects, getResearch } from '../lib/content';
+import { site, profileLinks } from '../data/site';
+import { tidy } from '../lib/typography';
+
+const research = await getResearch();
+const projects = await getProjects();
+const selected = [...research, ...projects].filter((e) => e.data.featured).sort((a, b) => a.data.order - b.data.order);
+
+const record = [
+  {
+    year: '2026',
+    text: 'Research selected by Professor John Ruggiero for inclusion in <cite>AI Research in Economics and Business, Volume I</cite>',
+  },
+  { year: '2026', text: 'Member of the University of Dayton team, College Fed Challenge' },
+  { year: '2026', text: 'FoleyRoom, entry in the IBM AI Builders Challenge' },
+  { year: '2026', text: 'CHROMA, entry in the Figma AI Skills Studio Challenge' },
+  { year: 'Current', text: 'Vice President, University of Dayton Chess Club' },
+  { year: '2024', text: 'DECA Ohio state top 10, Personal Financial Literacy' },
+];
+
+const portraitForSchema = await getImage({ src: headshot, width: 640, format: 'jpg' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  image: new URL(portraitForSchema.src, Astro.site).href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Dayton' },
+  knowsAbout: ['Econometrics', 'Panel data analysis', 'Banking', 'Finance', 'Software development'],
+  sameAs: [site.github, site.linkedin, site.orcid].filter(Boolean),
+};
+
+const links = profileLinks();
+---
+
+<Base type="profile" jsonLd={jsonLd}>
+  <section class="wrap hero" aria-labelledby="intro-name">
+    <div class="intro">
+      <p class="label kicker">Economics <span aria-hidden="true">·</span> Finance <span aria-hidden="true">·</span> Empirical research</p>
+      <h1 id="intro-name">{site.name}</h1>
+      <p class="lede">
+        I study business economics and finance at the University of Dayton. I do independent empirical research on
+        bank deposits and funding costs, and I build software prototypes.
+      </p>
+      <div class="actions">
+        <a class="button button--primary" href={site.resumePdf}>Résumé (PDF)</a>
+        <a class="more" href="/research/">Research <span aria-hidden="true">→</span></a>
+        <a class="more" href="/projects/">Projects <span aria-hidden="true">→</span></a>
+        <a class="more" href="/contact/">Contact <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <figure class="portrait">
+      <Picture
+        src={headshot}
+        alt="Portrait of Sawyer Donley"
+        widths={[240, 360, 480, 640]}
+        sizes="(min-width: 64rem) 17.5rem, (min-width: 40rem) 15rem, 7rem"
+        formats={['avif', 'webp']}
+        priority
+      />
+    </figure>
+  </section>
+
+  <section class="wrap section glance" aria-labelledby="glance-heading">
+    <div class="section-head"><h2 id="glance-heading">At a glance</h2></div>
+    <dl class="glance-grid">
+      <div>
+        <dt class="label">Studying</dt>
+        <dd>
+          <span class="primary">B.S.B.A., Business Economics and Finance</span>
+          <span class="secondary">University of Dayton · Expected May 2028</span>
+        </dd>
+      </div>
+      <div>
+        <dt class="label">Researching</dt>
+        <dd>
+          <span class="primary"><a href="/research/reciprocal-deposits/">Reciprocal deposits and bank funding costs</a></span>
+          <span class="secondary">Panel data from FFIEC Call Reports</span>
+        </dd>
+      </div>
+      <div>
+        <dt class="label">Methods</dt>
+        <dd>
+          <span class="primary">Panel fixed effects, clustered inference, sensitivity analysis</span>
+          <span class="secondary">Stata · Excel</span>
+        </dd>
+      </div>
+      <div>
+        <dt class="label">Building</dt>
+        <dd>
+          <span class="primary">Browser-based prototypes, written up as case studies</span>
+          <span class="secondary" set:html={tidy('TypeScript · Figma Make · AI-assisted development')} />
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wrap section" aria-labelledby="work-heading">
+    <div class="section-head">
+      <h2 id="work-heading">Selected work</h2>
+      <span class="head-links">
+        <a href="/research/">All research</a>
+        <a href="/projects/">All projects</a>
+      </span>
+    </div>
+    <WorkList entries={selected} showKind />
+  </section>
+
+  <div class="wrap section split">
+    <section aria-labelledby="record-heading">
+      <div class="section-head"><h2 id="record-heading">Recognition &amp; activities</h2></div>
+      <ul class="record">
+        {
+          record.map((r) => (
+            <li>
+              <span class="year label figures">{r.year}</span>
+              <span set:html={r.text} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <div class="section-head"><h2 id="contact-heading">Contact</h2></div>
+      <p class="contact-copy">
+        Email is the best way to reach me{site.email && (
+          <>: <a href={`mailto:${site.email}`}>{site.email}</a></>
+        )}.
+      </p>
+      <ul class="contact-links">
+        {links.filter((l) => l.label !== 'Email').map((l) => (
+          <li><a href={l.href} rel="me">{l.label}</a></li>
+        ))}
+        <li><a href="/resume/">Résumé</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    gap: 2rem clamp(2.5rem, 1rem + 5vw, 6rem);
+    align-items: start;
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .kicker {
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    line-height: 0.98;
+    letter-spacing: -0.028em;
+    font-weight: 380;
+  }
+
+  .lede {
+    margin: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) 0 0;
+    max-width: 36rem;
+    font-size: var(--text-lg);
+    line-height: 1.45;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .portrait {
+    margin: 0;
+  }
+
+  .portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .portrait :global(img) {
+      filter: brightness(0.92);
+    }
+  }
+
+  /* At a glance */
+  .glance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .glance-grid > div {
+    padding-right: 1.5rem;
+  }
+
+  .glance-grid > div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .glance-grid dt {
+    margin-bottom: 0.6rem;
+  }
+
+  .glance-grid dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .primary {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .primary a {
+    color: var(--ink);
+  }
+
+  .primary a:hover {
+    color: var(--accent);
+  }
+
+  .secondary {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+
+  .head-links {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  /* Record and contact */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 0 clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  .record {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .record li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .record li:first-child {
+    padding-top: 0;
+  }
+
+  .year {
+    padding-top: 0.2rem;
+  }
+
+  .record :global(cite) {
+    font-style: italic;
+  }
+
+  .contact-copy {
+    font-size: var(--text-base);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .contact-links a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  @media (max-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+    }
+
+    .glance-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.75rem;
+    }
+
+    .glance-grid > div:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    /* Mobile: a small portrait beside the name, like a byline photo. */
+    .hero {
+      grid-template-columns: minmax(0, 1fr) 6.75rem;
+      column-gap: 1.25rem;
+      row-gap: 0;
+      padding-top: 2rem;
+    }
+
+    .intro {
+      display: contents;
+    }
+
+    .kicker {
+      grid-column: 1;
+      grid-row: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    .portrait {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+
+    .lede,
+    .actions {
+      grid-column: 1 / -1;
+    }
+
+    .record li {
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .glance-grid {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+
+    .glance-grid > div,
+    .glance-grid > div + div {
+      padding: 1rem 0;
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .glance-grid > div:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .split {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-section);
+    }
+
+    .head-links {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+/**
+ * Notes are built only when at least one non-draft note exists.
+ * With no notes, neither /notes/ nor any note page is generated,
+ * and the navigation link stays hidden.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getNotes } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  if (notes.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { notes } },
+    ...notes.map((note) => ({ params: { slug: note.id }, props: { note } })),
+  ];
+}
+
+const { note, notes } = Astro.props as { note?: CollectionEntry<'notes'>; notes?: CollectionEntry<'notes'>[] };
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const Content = note ? (await render(note)).Content : null;
+---
+
+{
+  note && Content ? (
+    <Base title={note.data.title} description={note.data.summary} type="article" noindex={note.data.draft}>
+      <article class="wrap">
+        <header class="page-head">
+          <p class="label"><a href="/notes/">Notes</a> · <time datetime={note.data.date.toISOString().slice(0, 10)}>{fmt(note.data.date)}</time></p>
+          <h1>{note.data.title}</h1>
+          <p class="intro">{note.data.summary}</p>
+          {note.data.draft && <p><span class="dev-flag">Draft — visible in local development only</span></p>}
+        </header>
+        <div class="prose"><Content /></div>
+      </article>
+    </Base>
+  ) : (
+    <Base title="Notes" description="Essays, research notes and working explorations by Sawyer Donley.">
+      <div class="wrap">
+        <header class="page-head">
+          <p class="label">Notes</p>
+          <h1>Notes</h1>
+          <p class="intro">Essays, research notes and working explorations.</p>
+        </header>
+        <ul class="notes">
+          {notes!.map((n) => (
+            <li>
+              <time class="label figures" datetime={n.data.date.toISOString().slice(0, 10)}>{fmt(n.data.date)}</time>
+              <div>
+                <h2><a href={`/notes/${n.id}/`}>{n.data.title}</a></h2>
+                <p>{n.data.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Base>
+  )
+}
+
+<style>
+  .notes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+
+  .notes li {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .notes h2 {
+    font-size: var(--text-lg);
+  }
+
+  .notes h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .notes h2 a:hover {
+    color: var(--accent);
+  }
+
+  .notes p {
+    margin: 0.35rem 0 0;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 40rem) {
+    .notes li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

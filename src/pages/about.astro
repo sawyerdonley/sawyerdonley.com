@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="About"
+  description="Sawyer Donley is a business economics and finance student at the University of Dayton who does independent empirical research and builds software prototypes."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Background and approach</p>
+      <h1>About</h1>
+      <p class="intro">
+        I’m a student at the University of Dayton, majoring in business economics and finance, and expected to graduate in
+        May 2028. I’m based in Dayton, Ohio.
+      </p>
+    </header>
+
+    <div class="about-grid">
+      <div class="prose">
+        <h2>What I work on</h2>
+        <p>
+          Most of my time outside class goes into independent research. My current project uses quarterly regulatory
+          filings from more than 4,500 U.S. banks to study <a href="/research/reciprocal-deposits/">reciprocal deposits
+          and bank funding costs</a>. A large part of that work is measurement: establishing what a reported figure
+          actually represents before asking what it explains.
+        </p>
+        <p>
+          I also build software, mostly browser-based prototypes made for competitions.{' '}
+          <a href="/projects/foleyroom/">FoleyRoom</a> helps filmmakers spot and record sound effects, and{' '}
+          <a href="/projects/chroma/">CHROMA</a> turns paintings into music. Both are written up as case studies, including
+          their limitations.
+        </p>
+
+        <h2>How I try to work</h2>
+        <ul class="principles">
+          <li>
+            <strong>Report what the evidence supports.</strong> A result is only as good as the checks behind it, so the
+            checks belong in the write-up.
+          </li>
+          <li>
+            <strong>Document the limits.</strong> Where a result stops applying is part of the result.
+          </li>
+          <li>
+            <strong>Revise when the data disagree.</strong> Preliminary conclusions in my research have been revised when
+            later checks did not support them, and the project pages say so.
+          </li>
+        </ul>
+
+        <h2>Interests</h2>
+        <p>
+          Economics and finance, econometrics, artificial intelligence, information theory, computational research,
+          entrepreneurship and software development. Outside those: philosophy, political economy and chess. I’m vice
+          president of the University of Dayton Chess Club.
+        </p>
+        <p>
+          In 2026 I was part of the University of Dayton team in the College Fed Challenge, working on macroeconomic
+          analysis, financial conditions and monetary policy recommendations.
+        </p>
+
+        <h2>Get in touch</h2>
+        <p>
+          I’m glad to hear from people working on related problems in economic research, finance, data analysis or
+          technology.{site.email && (
+            <> The best way to reach me is email: <a href={`mailto:${site.email}`}>{site.email}</a>.</>
+          )}
+        </p>
+      </div>
+
+      <aside class="aside" aria-label="Quick facts">
+        <dl>
+          <div>
+            <dt class="label">Education</dt>
+            <dd>{site.education.school}<br />{site.education.degree}<br />{site.education.majors}<br /><span class="muted">{site.education.graduation}</span></dd>
+          </div>
+          <div>
+            <dt class="label">Location</dt>
+            <dd>{site.location}</dd>
+          </div>
+          <div>
+            <dt class="label">Résumé</dt>
+            <dd><a href="/resume/">Read online</a> · <a href={site.resumePdf}>PDF</a></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2.5rem clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: start;
+  }
+
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .principles {
+    list-style: none;
+    padding: 0;
+  }
+
+  .principles li {
+    padding-left: 1.1rem;
+    border-left: 1px solid var(--rule-strong);
+  }
+
+  .principles li + li {
+    margin-top: 1rem;
+  }
+
+  .aside dl {
+    margin: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .aside dl > div {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .aside dt {
+    margin-bottom: 0.3rem;
+  }
+
+  .aside dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .muted {
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 52rem) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .aside {
+      grid-row: 1;
+    }
+  }
+</style>

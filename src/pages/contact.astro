@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, pendingLinks } from '../data/site';
+
+const rows = [
+  { label: 'Email', value: site.email, href: site.email ? `mailto:${site.email}` : '' },
+  { label: 'GitHub', value: site.github.replace(/^https?:\/\//, ''), href: site.github },
+  { label: 'LinkedIn', value: site.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: site.linkedin },
+  { label: 'ORCID', value: site.orcid.replace(/^https?:\/\//, ''), href: site.orcid },
+  { label: 'arXiv', value: site.arxiv.replace(/^https?:\/\//, ''), href: site.arxiv },
+  { label: 'Résumé', value: 'PDF, one page', href: site.resumePdf },
+].filter((r) => r.href);
+
+const showPlaceholders = import.meta.env.DEV && pendingLinks.length > 0;
+---
+
+<Base title="Contact" description="How to contact Sawyer Donley.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">{site.location}</p>
+      <h1>Contact</h1>
+      <p class="intro">Email is the best way to reach me.</p>
+    </header>
+
+    <dl class="contact">
+      {
+        rows.map((r) => (
+          <div>
+            <dt class="label">{r.label}</dt>
+            <dd>
+              <a href={r.href} rel={r.href.startsWith('http') ? 'me' : undefined}>
+                {r.value}
+              </a>
+            </dd>
+          </div>
+        ))
+      }
+      {
+        showPlaceholders &&
+          pendingLinks.map((label) => (
+            <div>
+              <dt class="label">{label}</dt>
+              <dd>
+                <span class="dev-flag">Placeholder: add URL in src/data/site.ts (hidden in production)</span>
+              </dd>
+            </div>
+          ))
+      }
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .contact {
+    max-width: 44rem;
+    margin: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .contact > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-lg);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 30rem) {
+    .contact > div {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+  }
+</style>
