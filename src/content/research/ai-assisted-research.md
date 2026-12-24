@@ -3,7 +3,6 @@ title: Reliability of AI-assisted research
 summary: Ongoing work on how to evaluate research produced with AI assistance, from how evidence is gathered to what computation can and cannot verify.
 status: ongoing
 statusNote: Early stage. This page describes the scope of the work. It does not report findings yet.
-period: 2026 – present
 date: 2026-11-01
 role: Independent researcher
 methods:
@@ -31,4 +30,4 @@ The work looks at six parts of that process:
 
 ## Related practice
 
-Two of my other projects apply these ideas on a small scale. The [FoleyRoom](/projects/foleyroom/) write-up reports its misses alongside its hits, including an experiment that did not improve results. The [reciprocal deposits](/research/reciprocal-deposits/) project revised its preliminary conclusions when later checks did not support them.
+The [Competitive Research Engine](/research/competitive-research-engine/) is where I test some of these questions directly, and the [Book Conjecture](/research/book-conjecture/) release records what AI systems contributed and what remains unreviewed. Two other projects apply the same ideas on a small scale. The [FoleyRoom](/projects/foleyroom/) write-up reports its misses alongside its hits, including an experiment that did not improve results. The [reciprocal deposits](/research/reciprocal-deposits/) project revised its preliminary conclusions when later checks did not support them.

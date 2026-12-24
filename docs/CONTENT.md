@@ -49,7 +49,6 @@ status: ongoing          # ongoing | completed | published | prototype | archive
 statusNote: Optional sentence shown beside the status, e.g. publication details.
 recognition: Optional short line for lists, e.g. a selection or competition entry. Use the exact, verified name.
 methodsLine: Optional one line of data and methods shown under the entry in lists.
-figuresInList: true      # set false to show the figures only on the entry page
 period: October 2026 – present
 date: 2026-10-01         # used only for ordering
 role: Independent researcher

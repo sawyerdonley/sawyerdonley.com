@@ -2,7 +2,7 @@
 
 Source for Sawyer Donley's personal website: research, projects, résumé and contact.
 
-Static site built with [Astro](https://astro.build). No database, no backend, no client-side JavaScript, no third-party requests at runtime. Hosted free on GitHub Pages.
+Static site built with [Astro](https://astro.build). No database, no backend, one small script (the homepage plate, which also works without it), no third-party requests at runtime. Hosted free on GitHub Pages.
 
 ## Quick start
 
@@ -52,4 +52,4 @@ Requires Node 22.23.4 or newer.
 
 This repository is public once it is on GitHub, including drafts and history. Only put material here that you are comfortable publishing. Never add unpublished research, private manuscripts, credentials, a phone number or a street address.
 
-Fonts: Newsreader and IBM Plex Mono, both under the SIL Open Font License (see `src/assets/fonts/`).
+Fonts: Archivo and STIX Two Text, both under the SIL Open Font License (see `src/assets/fonts/`).

@@ -40,8 +40,8 @@ const ogImage = new URL(image, Astro.site);
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
-    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e4e9e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1713" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -60,8 +60,8 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-serif" preload={[{ style: 'normal' }]} />
-    <Font cssVariable="--font-mono" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>

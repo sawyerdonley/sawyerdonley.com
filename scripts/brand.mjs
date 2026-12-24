@@ -1,8 +1,9 @@
 // Regenerates favicons and the social preview image from source files.
 // Usage: npm run brand   (requires Google Chrome; set CHROME_PATH if it lives elsewhere)
 import puppeteer from 'puppeteer-core';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { staircases, linePath } from '../src/lib/staircases.ts'; // Node strips the types
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -21,7 +22,7 @@ async function render(html, width, height, out, { file } = {}) {
 }
 
 const svg = await readFile(`${root}public/favicon.svg`, 'utf8');
-const square = svg.replace('rx="5"', 'rx="0"'); // platforms round touch icons themselves
+const square = svg;
 const icon = (s, src = svg) =>
   `<html><body style="margin:0"><img src="data:image/svg+xml;base64,${Buffer.from(src).toString('base64')}" width="${s}" height="${s}"></body></html>`;
 
@@ -52,7 +53,14 @@ const entries = images.map((img, i) => {
 });
 await writeFile(`${root}public/favicon.ico`, Buffer.concat([header, ...entries, ...images]));
 
-await render(null, 1200, 630, `${root}public/og.png`, { file: `${root}scripts/og-template.html` });
+// The social image uses the homepage plate, drawn from the same code.
+const all = staircases(7);
+const lines = `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="${all.map((s) => linePath(s, 5)).join('')}"/><path class="pick" d="${linePath(all[100], 5)}"/></svg>`;
+const template = await readFile(`${root}scripts/og-template.html`, 'utf8');
+const filled = `${root}scripts/.og.html`;
+await writeFile(filled, template.replace('<!-- LINES -->', lines));
+await render(null, 1200, 630, `${root}public/og.png`, { file: filled });
+await rm(filled);
 
 await browser.close();
 console.log('Wrote favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, og.png');

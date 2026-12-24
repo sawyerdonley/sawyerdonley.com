@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://sawyerdonley.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  markdown: { rehypePlugins: [rehypeTidy] },
+  markdown: { syntaxHighlight: false, rehypePlugins: [rehypeTidy] },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
@@ -16,25 +16,24 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Newsreader',
-      cssVariable: '--font-serif',
-      fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+      name: 'Archivo',
+      cssVariable: '--font-sans',
+      fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
       options: {
         variants: [
-          { src: ['./src/assets/fonts/newsreader-latin-opsz-normal.woff2'], weight: '200 800', style: 'normal' },
-          { src: ['./src/assets/fonts/newsreader-latin-wght-italic.woff2'], weight: '200 800', style: 'italic' },
+          { src: ['./src/assets/fonts/archivo-latin-wdth-normal.woff2'], weight: '100 900', stretch: '62% 125%', style: 'normal' },
         ],
       },
     },
     {
       provider: fontProviders.local(),
-      name: 'IBM Plex Mono',
-      cssVariable: '--font-mono',
-      fallbacks: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      name: 'STIX Two Text',
+      cssVariable: '--font-serif',
+      fallbacks: ['Times New Roman', 'Georgia', 'serif'],
       options: {
         variants: [
-          { src: ['./src/assets/fonts/ibm-plex-mono-latin-400-normal.woff2'], weight: '400', style: 'normal' },
-          { src: ['./src/assets/fonts/ibm-plex-mono-latin-500-normal.woff2'], weight: '500', style: 'normal' },
+          { src: ['./src/assets/fonts/stix-two-text-latin-wght-normal.woff2'], weight: '400 700', style: 'normal' },
+          { src: ['./src/assets/fonts/stix-two-text-latin-wght-italic.woff2'], weight: '400 700', style: 'italic' },
         ],
       },
     },

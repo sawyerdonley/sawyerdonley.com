@@ -22,6 +22,7 @@ export async function getNotes() {
 
 export const statusLabel: Record<WorkEntry['data']['status'], string> = {
   ongoing: 'Ongoing',
+  released: 'Public release, awaiting review',
   completed: 'Completed',
   published: 'Published',
   prototype: 'Experimental prototype',

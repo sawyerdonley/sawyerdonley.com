@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import headshot from '../assets/images/headshot.jpg';
 import { site } from '../data/site';
 ---
 
@@ -16,13 +18,19 @@ import { site } from '../data/site';
       <div class="prose">
         <h2>What I work on</h2>
         <p>
-          Most of my time outside class goes into independent research. My current project uses quarterly regulatory
-          filings from more than 4,500 U.S. banks to study <a href="/research/reciprocal-deposits/">reciprocal deposits
+          I do independent research. One project uses quarterly regulatory filings from more than 4,500 U.S. banks to study <a href="/research/reciprocal-deposits/">reciprocal deposits
           and bank funding costs</a>. A large part of that work is measurement: establishing what a reported figure
           actually represents before asking what it explains.
         </p>
         <p>
-          I also build software, mostly browser-based prototypes made for competitions.{' '}
+          In December 2026 I directed an AI-assisted project on the{' '}
+          <a href="/research/book-conjecture/">four-variable Book Conjecture</a>, which ended in a public Lean 4 proof that
+          is still waiting for expert review. I also run the{' '}
+          <a href="/research/competitive-research-engine/">Competitive Research Engine</a>, a system for deciding which
+          evidence is worth gathering.
+        </p>
+        <p>
+          I build software too, mostly browser-based prototypes made for competitions.{' '}
           <a href="/projects/foleyroom/">FoleyRoom</a> helps filmmakers spot and record sound effects, and{' '}
           <a href="/projects/chroma/">CHROMA</a> turns paintings into music. Both are written up as case studies.
         </p>
@@ -55,6 +63,14 @@ import { site } from '../data/site';
       </div>
 
       <aside class="aside" aria-label="Quick facts">
+        <Picture
+          src={headshot}
+          alt="Portrait of Sawyer Donley"
+          widths={[320, 480, 640]}
+          sizes="(min-width: 52rem) 24rem, 60vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+        />
         <dl>
           <div>
             <dt class="label">Education</dt>
@@ -81,7 +97,7 @@ import { site } from '../data/site';
 <style>
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
     gap: 2.5rem clamp(2rem, 1rem + 5vw, 6rem);
     align-items: start;
   }
@@ -91,8 +107,12 @@ import { site } from '../data/site';
   }
 
 
+  .aside :global(img) {
+    width: 100%;
+  }
+
   .aside dl {
-    margin: 0;
+    margin: 1.25rem 0 0;
     border-top: 1px solid var(--ink);
   }
 
@@ -122,6 +142,10 @@ import { site } from '../data/site';
 
     .aside {
       grid-row: 1;
+    }
+
+    .aside :global(img) {
+      width: 60%;
     }
   }
 </style>

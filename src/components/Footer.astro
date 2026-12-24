@@ -1,21 +1,18 @@
 ---
 import { site, profileLinks } from '../data/site';
 
-const links = profileLinks();
+const links = profileLinks().filter((l) => l.label !== 'Email');
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap grid">
-    <div>
-      <p class="name">{site.name}</p>
-      <p class="meta">{site.location}</p>
-    </div>
-    <ul class="links" aria-label="Contact and profiles">
+    {site.email && <a class="email" href={`mailto:${site.email}`}>{site.email}</a>}
+    <ul class="links" aria-label="Profiles">
       {
         links.map((l) => (
           <li>
-            <a href={l.href} rel={l.href.startsWith('http') ? 'me' : undefined}>
+            <a href={l.href} rel="me">
               {l.label}
             </a>
           </li>
@@ -23,39 +20,39 @@ const year = new Date().getFullYear();
       }
       <li><a href={site.resumePdf}>Résumé (PDF)</a></li>
     </ul>
-    <p class="colophon">
-      © {year} {site.name}
-    </p>
+    <p>{site.name}, {site.location}. © {year}</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
     margin-top: var(--space-section);
-    border-top: 1px solid var(--rule);
-    padding-block: 2.25rem 2.75rem;
+    border-top: 1px solid var(--ink);
+    padding-block: clamp(1.75rem, 3vw, 2.75rem);
+    font-family: var(--sans);
     font-size: var(--text-sm);
     color: var(--ink-2);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1.25rem 2rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.75rem 2rem;
+    align-items: end;
+  }
+
+  .email {
+    justify-self: start;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
   }
 
   p {
     margin: 0;
-  }
-
-  .name {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .meta,
-  .colophon {
     color: var(--ink-3);
   }
 
@@ -70,17 +67,13 @@ const year = new Date().getFullYear();
 
   .links a {
     display: inline-block;
-    padding-block: 0.15rem;
+    padding-block: 0.25rem;
+    color: var(--ink);
   }
 
-  .colophon {
-    grid-column: 1 / -1;
-    font-size: var(--text-sm);
-  }
-
-  @media (max-width: 40rem) {
+  @media (max-width: 48rem) {
     .grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

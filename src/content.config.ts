@@ -6,7 +6,7 @@ import { z } from 'astro/zod';
  * Status vocabulary shared by research and projects. Each entry must say plainly
  * what kind of thing it is, so readers can tell finished work from work in progress.
  */
-export const STATUSES = ['ongoing', 'completed', 'published', 'prototype', 'archived'] as const;
+export const STATUSES = ['ongoing', 'released', 'completed', 'published', 'prototype', 'archived'] as const;
 
 const link = z.object({ label: z.string(), url: z.url() });
 const figure = z.object({ value: z.string(), label: z.string() });
@@ -28,7 +28,7 @@ const work = ({ image }: { image: () => z.ZodType }) =>
     methodsLine: z.string().optional(),
     /** Show the key figures in lists as well as on the entry page. */
     figuresInList: z.boolean().default(true),
-    period: z.string(),
+    period: z.string().optional(),
     /** Used for ordering only. */
     date: z.coerce.date(),
     role: z.string().optional(),
@@ -41,6 +41,8 @@ const work = ({ image }: { image: () => z.ZodType }) =>
     image: image().optional(),
     imageAlt: z.string().optional(),
     imageCaption: z.string().optional(),
+    /** A drawn figure from src/components/WorkFigure.astro, used in place of an image. */
+    figure: z.enum(['staircases', 'banks', 'admission']).optional(),
     /** How AI tools were used. Shown on the page whenever present. */
     aiDisclosure: z.string().optional(),
     featured: z.boolean().default(false),

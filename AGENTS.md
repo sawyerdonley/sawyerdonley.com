@@ -12,7 +12,10 @@ Everything in this repository, drafts included, is public once pushed.
   manuscripts, protected experimental materials, evaluator-only documents,
   sealed holdouts, confidential findings, credentials or `.env` files.
 - Unpublished research projects stay private. Do not add pages, notes or
-  details about them unless Sawyer approves specific material.
+  details about them unless Sawyer approves specific material. The Book
+  Conjecture page may use only what is in the public Zenodo records and the
+  public `book-conjecture-lean` repository. The CRE page covers
+  its method and public-data benchmarks only.
 - Every claim must trace to the current résumé or approved material. Record
   new claims in the private review notes kept outside this repository. Do not invent metrics or upgrade a status:
   `ongoing` is not `completed`, and a preliminary result is not a finding.

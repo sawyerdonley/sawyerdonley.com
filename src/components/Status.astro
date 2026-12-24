@@ -14,11 +14,11 @@ const { status } = Astro.props;
   .status {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
+    gap: 0.55em;
+    font-family: var(--sans);
     font-size: var(--text-sm);
     color: var(--ink-2);
-    white-space: nowrap;
-  }
+      }
 
   .mark {
     width: 0.5rem;
@@ -30,6 +30,11 @@ const { status } = Astro.props;
   .status--ongoing .mark {
     border-color: var(--accent);
     border-radius: 50%;
+  }
+
+  .status--released .mark {
+    background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+    border-color: var(--accent);
   }
 
   .status--completed .mark,

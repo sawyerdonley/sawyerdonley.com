@@ -1,50 +1,44 @@
 ---
 import Status from './Status.astro';
-import { hrefFor, kindLabel, type WorkEntry } from '../lib/content';
+import WorkFigure from './WorkFigure.astro';
+import { hrefFor, type WorkEntry } from '../lib/content';
 import { tidy } from '../lib/typography';
 
 interface Props {
   entries: WorkEntry[];
-  /** Show "Research" / "Project" beside each item (for mixed lists). */
-  showKind?: boolean;
-  headingLevel?: 'h2' | 'h3';
-  /** Show the selection or competition line under the summary. */
-  showRecognition?: boolean;
 }
 
-const { entries, showKind = false, headingLevel = 'h3', showRecognition = true } = Astro.props;
-const Heading = headingLevel;
+const { entries } = Astro.props;
 ---
 
 <ol class="work-list">
   {
-    entries.map((entry) => (
-      <li class="item">
-        <div class="body">
-          <Heading class="title">
-            <a href={hrefFor(entry)} set:html={tidy(entry.data.title)} />
-            {entry.data.draft && <span class="dev-flag">Draft — not published</span>}
-          </Heading>
-          <p class="summary" set:html={tidy(entry.data.summary)} />
-          {showRecognition && entry.data.recognition && <p class="recognition" set:html={tidy(entry.data.recognition)} />}
-          {entry.data.figuresInList && entry.data.figures.length > 0 && (
-            <p class="evidence figures">
-              {entry.data.figures.map((f) => (
-                <span>
-                  <strong>{f.value}</strong> <Fragment set:html={tidy(f.label)} />
-                </span>
-              ))}
-            </p>
+    entries.map((entry, i) => {
+      const d = entry.data;
+      const drawn = Boolean(d.figure || d.image);
+      return (
+        <li class:list={['item', !drawn && 'plain']}>
+          {drawn && (
+            <div class="figure">
+              <WorkFigure entry={entry} caption={Boolean(d.figure)} eager={i === 0} sizes="(min-width: 48rem) 38vw, 100vw" />
+            </div>
           )}
-          {entry.data.methodsLine && <p class="evidence methods" set:html={tidy(entry.data.methodsLine)} />}
-        </div>
-        <p class="meta">
-          {showKind && <span class="label">{kindLabel[entry.collection]}</span>}
-          <Status status={entry.data.status} />
-          <span class="label">{entry.data.period}</span>
-        </p>
-      </li>
-    ))
+          <div class="body">
+            <h2>
+              <a href={hrefFor(entry)} set:html={tidy(d.title)} />
+              {d.draft && <span class="dev-flag">Draft, not published</span>}
+            </h2>
+            <p class="summary" set:html={tidy(d.summary)} />
+            {d.recognition && <p class="recognition" set:html={tidy(d.recognition)} />}
+            {d.methodsLine && <p class="recognition" set:html={tidy(d.methodsLine)} />}
+            <p class="meta">
+              <Status status={d.status} />
+              {d.period && <span class="label">{d.period}</span>}
+            </p>
+          </div>
+        </li>
+      );
+    })
   }
 </ol>
 
@@ -53,55 +47,58 @@ const Heading = headingLevel;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--rule);
   }
 
   .item {
     position: relative;
     display: grid;
-    grid-template-columns: 13rem minmax(0, 46rem);
-    grid-template-areas: 'meta body';
-    gap: 0 2rem;
-    padding-block: 1.6rem 1.75rem;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    padding-block: clamp(1.75rem, 3.5vw, 3.25rem);
+    border-top: 1px solid var(--ink);
   }
 
-  .item:first-child {
-    border-top: 0;
-    padding-top: 0.25rem;
+  .figure {
+    grid-column: 8 / 13;
+    grid-row: 1;
   }
 
   .body {
-    grid-area: body;
+    grid-column: 1 / 7;
+    grid-row: 1;
   }
 
-  .title {
-    font-size: var(--text-xl);
-    line-height: 1.2;
-    margin-bottom: 0.45rem;
+  h2 {
+    font-size: var(--text-2xl);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-bottom: 1rem;
   }
 
-  .title a {
+  h2 a {
     color: var(--ink);
     text-decoration: none;
   }
 
   /* The whole row is a click target; the title link carries the name. */
-  .title a::after {
+  h2 a::after {
     content: '';
     position: absolute;
     inset: 0;
   }
 
-  .item:hover .title a {
-    color: var(--accent);
+  .item:hover h2 a {
+    text-decoration: underline;
+    text-decoration-color: var(--ink);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.14em;
   }
 
-  .title a:focus-visible {
+  h2 a:focus-visible {
     outline: none;
   }
 
-  .item:has(.title a:focus-visible) {
+  .item:has(h2 a:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
@@ -111,62 +108,51 @@ const Heading = headingLevel;
     vertical-align: middle;
   }
 
+  .plain h2 {
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
   .summary {
-    max-width: 40rem;
+    max-width: 36rem;
     margin: 0;
-    color: var(--ink-2);
   }
 
   .recognition {
-    max-width: 40rem;
+    max-width: 36rem;
     margin: 0.6rem 0 0;
     font-size: var(--text-sm);
-    color: var(--ink);
-  }
-
-  .evidence {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    margin: 0.75rem 0 0;
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    color: var(--ink-3);
-  }
-
-  .methods {
-    display: block;
-    margin-top: 0.3rem;
-  }
-
-  .evidence strong {
-    font-weight: 500;
-    color: var(--ink);
+    line-height: 1.45;
+    color: var(--ink-2);
   }
 
   .meta {
-    grid-area: meta;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.3rem;
-    margin: 0;
-    padding-top: 0.5rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    margin: 1.1rem 0 0;
   }
 
-  @media (max-width: 52rem) {
-    .item {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'meta' 'body';
-      gap: 0;
+  .figure :global(img) {
+    border: 1px solid var(--ink);
+  }
+
+  @media (max-width: 48rem) {
+    .figure,
+    .body {
+      grid-column: 1 / 13;
+      grid-row: auto;
     }
 
-    .meta {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 0.25rem 1rem;
-      padding-top: 0;
-      margin-bottom: 0.4rem;
+    .body {
+      order: -1;
+      margin-bottom: 1.5rem;
+    }
+
+    .plain .body {
+      margin-bottom: 0;
     }
   }
 </style>

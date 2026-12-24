@@ -23,6 +23,8 @@ function walk(node) {
   for (const child of node.children) {
     if (child.type === 'text') next.push(...split(child.value));
     else {
+      // Code blocks can scroll sideways on phones, so they must be reachable by keyboard.
+      if (child.tagName === 'pre') child.properties = { ...child.properties, tabIndex: 0 };
       if (!(child.type === 'element' && SKIP.has(child.tagName))) walk(child);
       next.push(child);
     }

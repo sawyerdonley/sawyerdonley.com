@@ -6,7 +6,6 @@ statusNote: Selected by Professor John Ruggiero for inclusion in AI Research in 
 period: October 2026 – present
 date: 2026-10-01
 role: Independent researcher
-context: University of Dayton
 data: FFIEC Call Reports (Consolidated Reports of Condition and Income)
 methods:
   - Panel fixed-effects regression
@@ -23,8 +22,9 @@ figures:
 aiDisclosure: The analysis is carried out in Stata within an AI-assisted research workflow. Results are checked against the underlying data and revised when those checks do not support them.
 recognition: Selected for inclusion in AI Research in Economics and Business, Volume I
 methodsLine: FFIEC Call Reports · panel fixed effects · bank-clustered standard errors · Stata
+figure: banks
 featured: true
-order: 1
+order: 2
 ---
 
 ## The question

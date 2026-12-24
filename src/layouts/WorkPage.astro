@@ -1,7 +1,7 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from './Base.astro';
 import Status from '../components/Status.astro';
+import WorkFigure from '../components/WorkFigure.astro';
 import { hrefFor, type WorkEntry } from '../lib/content';
 import { site } from '../data/site';
 import { tidy } from '../lib/typography';
@@ -28,7 +28,7 @@ const jsonLd = {
 ---
 
 <Base title={d.title} description={d.summary} type="article" noindex={d.draft} jsonLd={jsonLd}>
-  <article class="wrap entry">
+  <article class={`wrap entry entry--${d.figure ?? 'image'}`}>
     <header class="entry-head">
       <p class="crumbs label">
         <a href={section.href}>{section.label}</a>
@@ -44,7 +44,7 @@ const jsonLd = {
           <ul class="link-row" aria-label="Links">
             {d.links.map((l) => (
               <li>
-                <a href={l.url}>{l.label} <span aria-hidden="true">↗</span></a>
+                <a href={l.url}>{l.label} </a>
               </li>
             ))}
           </ul>
@@ -53,27 +53,22 @@ const jsonLd = {
     </header>
 
     {
-      d.image && (
-        <figure class="lead-figure">
-          <Picture
-            src={d.image}
-            alt={d.imageAlt ?? ''}
-            widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 80rem) 76rem, 100vw"
-            formats={['avif', 'webp']}
-          />
-          {d.imageCaption && <figcaption>{d.imageCaption}</figcaption>}
-        </figure>
+      (d.figure || d.image) && (
+        <div class="lead-figure">
+          <WorkFigure entry={entry} shallow eager sizes="(min-width: 90rem) 82rem, 100vw" />
+        </div>
       )
     }
 
     <div class="entry-grid">
       <aside class="facts" aria-label="Project facts">
         <dl>
-          <div>
-            <dt class="label">Period</dt>
-            <dd class="figures">{d.period}</dd>
-          </div>
+          {d.period && (
+            <div>
+              <dt class="label">Period</dt>
+              <dd class="figures">{d.period}</dd>
+            </div>
+          )}
           {d.role && (
             <div>
               <dt class="label">Role</dt>
@@ -138,7 +133,7 @@ const jsonLd = {
     </div>
 
     <nav class="entry-nav" aria-label="More work">
-      <a class="more" href={section.href}><span aria-hidden="true">←</span> All {section.label.toLowerCase()}</a>
+      <a class="more" href={section.href}>All {section.label.toLowerCase()}</a>
       {
         next && (
           <a class="next" href={hrefFor(next)}>
@@ -154,7 +149,7 @@ const jsonLd = {
 <style>
   .entry-head {
     padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
-    max-width: 52rem;
+    max-width: 66rem;
   }
 
   .crumbs {
@@ -170,9 +165,9 @@ const jsonLd = {
   }
 
   h1 {
-    font-size: var(--text-2xl);
-    line-height: 1.08;
-    letter-spacing: -0.018em;
+    font-size: var(--text-3xl);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
   }
 
   .dek {
@@ -212,7 +207,7 @@ const jsonLd = {
   /* Key numbers: a quiet definition row at the top of the text column. */
   .figures-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
     max-width: var(--measure);
     margin: 0 0 2.5rem;
     border-top: 1px solid var(--rule);
@@ -232,7 +227,7 @@ const jsonLd = {
   }
 
   .figures-row dt {
-    font-family: var(--mono);
+    font-family: var(--sans);
     font-size: var(--text-xs);
     line-height: 1.45;
     color: var(--ink-3);
@@ -241,9 +236,12 @@ const jsonLd = {
 
   .figures-row dd {
     margin: 0;
+    font-family: var(--sans);
     font-size: var(--text-xl);
+    font-stretch: 115%;
+    font-weight: 600;
     line-height: 1.1;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
   }
 
   .lead-figure {
@@ -251,14 +249,29 @@ const jsonLd = {
   }
 
   .lead-figure :global(img) {
-    width: 100%;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--ink);
   }
 
-  figcaption {
-    margin-top: 0.75rem;
-    font-size: var(--text-sm);
-    color: var(--ink-3);
+  @media (min-width: 64rem) {
+    .entry--staircases {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-items: end;
+    }
+
+    .entry--staircases .entry-grid,
+    .entry--staircases .entry-nav {
+      grid-column: 1 / -1;
+    }
+
+    .entry--staircases .lead-figure {
+      margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    }
+  }
+
+  .entry--admission .lead-figure {
+    max-width: 52rem;
   }
 
   .entry-grid {
@@ -347,7 +360,9 @@ const jsonLd = {
   }
 
   .next-title {
+    font-family: var(--sans);
     font-size: var(--text-lg);
+    font-weight: 600;
     color: var(--ink);
   }
 

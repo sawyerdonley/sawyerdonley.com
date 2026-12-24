@@ -4,7 +4,7 @@ import WorkList from '../../components/WorkList.astro';
 import { getResearch } from '../../lib/content';
 
 const entries = await getResearch();
-const description = 'Empirical work on banking and finance, and ongoing work on how to evaluate AI-assisted research.';
+const description = 'Banking data, machine-checked mathematics, and how to tell which results deserve trust.';
 ---
 
 <Base title="Research" description={description}>
@@ -13,6 +13,6 @@ const description = 'Empirical work on banking and finance, and ongoing work on 
       <h1>Research</h1>
       <p class="intro">{description}</p>
     </header>
-    <WorkList entries={entries} headingLevel="h2" />
+    <WorkList entries={entries} />
   </div>
 </Base>

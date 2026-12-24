@@ -1,52 +1,70 @@
 /* ------------------------------------------------------------------
    Tokens
+   Engraving ink on banknote paper. Red is the serial-number colour and
+   marks one thing only: the selected line or staircase.
    ------------------------------------------------------------------ */
 :root {
   color-scheme: light dark;
 
-  --paper: #f6f4ee;
-  --paper-2: #efece4;
-  --ink: #1b1c19;
-  --ink-2: #44463f;
-  --ink-3: #63655e;
-  --rule: #d9d5c9;
-  --rule-strong: #aaa597;
-  --accent: #1d4a36;
-  --accent-strong: #143627;
-  --accent-wash: #dfe8df;
+  --paper: #e4e9e2;
+  --paper-2: #d8dfd6;
+  --ink: #11231d;
+  --ink-2: #36473f;
+  --ink-3: #4f5f57;
+  --rule: #bfc9be;
+  --rule-strong: #93a196;
+  --accent: #0f4a39;
+  --accent-strong: #0a3327;
+  --accent-wash: #c6d8cb;
+  --serial: #a92a1c;
 
+  /* The reversed band */
+  --band: #11231d;
+  --band-ink: #dfe7de;
+  --band-ink-2: #a9b9ae;
+  --band-rule: #33483f;
+
+  --sans: var(--font-sans);
   --serif: var(--font-serif);
-  --mono: var(--font-mono);
 
-  --text-xs: 0.75rem;
+  --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
-  --text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --text-lg: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);
-  --text-xl: clamp(1.4375rem, 1.2rem + 0.9vw, 1.875rem);
-  --text-2xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
-  --text-display: clamp(2.875rem, 1.9rem + 4.4vw, 5.5rem);
+  --text-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lg: clamp(1.1875rem, 1.08rem + 0.5vw, 1.4375rem);
+  --text-xl: clamp(1.4375rem, 1.2rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.7vw, 3.75rem);
+  --text-3xl: clamp(2.5rem, 1.4rem + 4.9vw, 5.75rem);
 
-  --measure: 37rem;
-  --wide: 76rem;
-  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
-  --space-section: clamp(3rem, 2.25rem + 3vw, 4.75rem);
+  --measure: 38rem;
+  --wide: 90rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --space-section: clamp(4rem, 2.75rem + 4.5vw, 7rem);
 
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #131513;
-    --paper-2: #1a1d1a;
-    --ink: #e9e7df;
-    --ink-2: #c3c1b8;
-    --ink-3: #9a9a91;
-    --rule: #2d312d;
-    --rule-strong: #4a4f49;
-    --accent: #93c7aa;
-    --accent-strong: #b5dcc5;
-    --accent-wash: #22342a;
+    --paper: #0c1713;
+    --paper-2: #13211c;
+    --ink: #dde6dc;
+    --ink-2: #b5c3b8;
+    --ink-3: #8fa196;
+    --rule: #263830;
+    --rule-strong: #4c6157;
+    --accent: #9ccdb3;
+    --accent-strong: #c2e3d1;
+    --accent-wash: #22402f;
+    --serial: #f0826f;
+    --band: #dde6dc;
+    --band-ink: #11231d;
+    --band-ink-2: #36473f;
+    --band-rule: #a9b9ae;
   }
+}
+
+@view-transition {
+  navigation: auto;
 }
 
 /* ------------------------------------------------------------------
@@ -70,7 +88,7 @@ body {
   color: var(--ink);
   font-family: var(--serif);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: 1.55;
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   text-rendering: optimizeLegibility;
@@ -87,9 +105,10 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.012em;
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   margin: 0;
   text-wrap: balance;
 }
@@ -184,34 +203,11 @@ abbr[title] {
 
 /* Small sentence-case label for metadata (Period, Role, dates). */
 .label {
-  font-size: var(--text-sm);
+  font-family: var(--sans);
+  font-size: var(--text-xs);
   font-weight: 400;
   line-height: 1.4;
   color: var(--ink-3);
-}
-
-/* Section heading: a hairline, a label on the left, an optional link on the right. */
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--ink);
-  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-}
-
-.section-head h2 {
-  font-size: var(--text-lg);
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.section-head a {
-  display: inline-block;
-  padding-block: 0.35rem;
-  font-size: var(--text-sm);
 }
 
 .figures,
@@ -229,11 +225,12 @@ abbr[title] {
   min-height: 2.75rem;
   padding: 0.6rem 1.05rem;
   border: 1px solid var(--ink);
-  border-radius: 1px;
+  border-radius: 0;
   background: transparent;
   color: var(--ink);
-  font-size: var(--text-base);
-  font-weight: 500;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
   transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
 }
@@ -244,8 +241,8 @@ abbr[title] {
 }
 
 .button--primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--paper);
 }
 
@@ -253,12 +250,6 @@ abbr[title] {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
   color: var(--paper);
-}
-
-.button .arrow {
-  font-family: var(--serif);
-  font-size: 1.1em;
-  line-height: 1;
 }
 
 /* Secondary text link, used for "All research" etc. */
@@ -285,7 +276,8 @@ abbr[title] {
 
 .prose h2 {
   font-size: var(--text-xl);
-  margin-top: 2em;
+  line-height: 1.15;
+  margin-top: 1.9em;
 }
 
 .prose h2 + * {
@@ -293,8 +285,7 @@ abbr[title] {
 }
 
 .prose h3 {
-  font-size: var(--text-lg);
-  font-weight: 500;
+  font-size: var(--text-base);
   margin-top: 1.8em;
 }
 
@@ -323,8 +314,23 @@ abbr[title] {
   font-style: italic;
 }
 
+.prose pre {
+  overflow-x: auto;
+  margin-inline: 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--paper-2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
 .prose code {
-  font-family: var(--mono);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-size: 0.85em;
   background: var(--paper-2);
   padding: 0.1em 0.3em;
@@ -375,9 +381,8 @@ abbr[title] {
   border: 1px dashed #b3541e;
   color: #9a4415;
   background: #fbefe6;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: var(--text-xs);
-  letter-spacing: 0.04em;
 }
 
 /* ------------------------------------------------------------------
@@ -398,6 +403,10 @@ abbr[title] {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
+
+  @view-transition {
+    navigation: none;
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -406,7 +415,7 @@ abbr[title] {
 .page-head {
   padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
   margin-bottom: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-  max-width: 48rem;
+  max-width: 60rem;
 }
 
 .page-head .label {
@@ -414,9 +423,10 @@ abbr[title] {
 }
 
 .page-head h1 {
-  font-size: var(--text-2xl);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: var(--text-3xl);
+  font-stretch: 112%;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
 .page-head .intro {

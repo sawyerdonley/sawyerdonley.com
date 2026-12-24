@@ -8,7 +8,7 @@ const args = process.argv.slice(2);
 const outDir = args[0] || 'qa-shots';
 const dark = args.includes('--dark');
 const paths = args.slice(1).filter((a) => !a.startsWith('--'));
-const pages = paths.length ? paths : ['/', '/research/', '/research/reciprocal-deposits/', '/research/ai-assisted-research/', '/projects/', '/projects/foleyroom/', '/projects/chroma/', '/about/', '/resume/', '/contact/', '/missing-page/'];
+const pages = paths.length ? paths : ['/', '/research/', '/research/book-conjecture/', '/research/reciprocal-deposits/', '/research/competitive-research-engine/', '/research/ai-assisted-research/', '/projects/', '/projects/foleyroom/', '/projects/chroma/', '/about/', '/resume/', '/contact/', '/missing-page/'];
 const widths = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }];
 
 await mkdir(outDir, { recursive: true });
@@ -27,6 +27,11 @@ try {
     for (const p of pages) {
       await page.goto(base + p, { waitUntil: 'networkidle0' });
       await page.evaluate(() => document.fonts.ready);
+      // Load lazy images before capturing the full page.
+      await page.evaluate(async () => {
+        for (const img of document.images) img.loading = 'eager';
+        await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+      });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       const name = `${v.name}-${p.replace(/\//g, '_').replace(/^_|_$/g, '') || 'home'}${dark ? '-dark' : ''}.png`;
       await page.screenshot({ path: `${outDir}/${name}`, fullPage: true });
@@ -38,3 +43,4 @@ try {
   await browser.close();
   server.close();
 }
+process.exit(0);

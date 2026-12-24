@@ -8,7 +8,7 @@ export const site = {
   url: 'https://sawyerdonley.com',
   location: 'Dayton, Ohio',
   description:
-    'Sawyer Donley studies business economics and finance at the University of Dayton. Independent research on reciprocal deposits and bank funding costs, and software prototypes.',
+    'Sawyer Donley studies business economics and finance at the University of Dayton. Research on bank funding data, machine-checked mathematics and research methods, and software prototypes.',
 
   email: 'donleys3@udayton.edu',
   github: 'https://github.com/sawyerdonley',
